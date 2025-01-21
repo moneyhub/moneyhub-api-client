@@ -55,7 +55,7 @@ console.log(JSON.stringify(options, null, 2))
 const start = async () => {
   try {
     const moneyhub = await Moneyhub(config)
-    const payee = qs.parse(options.payee || defaultPayee)
+    const payee = {accountNumber: "12345678", sortCode: "123456", name: "M&S MASTERCARD"}
     const data = await moneyhub.createAuthRequest({
       scope: `openid payment id:${options["bank-id"]}`,
       payment: {
@@ -63,7 +63,7 @@ const start = async () => {
         payee,
         amount: options.amount,
         payeeRef: options["payee-ref"],
-        payerRef: options["payer-ref"],
+        payerRef: "5299301096439048",
         context: options.context,
         readRefundAccount: options["read-refund-account"],
       },
