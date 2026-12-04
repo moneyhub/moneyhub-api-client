@@ -124,8 +124,22 @@ export interface CaasTransactionInsights {
   l2CategoryId: CaasL2CategoryId
   l2CategoryName?: CaasL2CategoryName
   l3Counterparty?: CaasCounterparty | null
+
+  /** Level 3 category in the Categorisation 3.0 taxonomy. Only returned when Categorisation 3.0 is enabled. */
+  l3Category?: string | null
+
+  /** Level 4 category in the Categorisation 3.0 taxonomy, read with `l3Category`. Only returned when Categorisation 3.0 is enabled. */
+  l4Category?: string | null
+
+  /** Identifier of the matched Merchant Plus merchant. Only returned when Categorisation 3.0 is enabled. */
+  merchantPlusId?: string | null
+
+  /** Taxonomy that categorised the transaction, for example "3.0". Only returned when Categorisation 3.0 is enabled. */
+  taxonomyVersion?: string | null
+
   geotags?: CaasGeotag[]
   userCategoryId?: string | null
+  cleanedDescription?: string | null
   cardPresent: boolean | null
   timestampCreated: string
   timestampIngress: string
@@ -143,6 +157,11 @@ export interface CaasCounterparty {
   registeredLocation?: string | null
   l3CounterpartyCategory?: string
   l2CategoryName?: string
+
+  /**
+   * @deprecated Use `CaasTransactionInsights.l4Category`. Not returned on transactions categorised
+   * with Categorisation 3.0, which have `CaasTransactionInsights.taxonomyVersion` set.
+   */
   l4LoanType?: CaasL4LoanType | null
 }
 
