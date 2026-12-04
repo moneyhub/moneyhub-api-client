@@ -17,6 +17,7 @@ export type CaasL1CategoryGroupId =
   | "14"
   | "15"
   | "16"
+  | "17"
 
 export type CaasL1CategoryGroupName =
   | "bills"
@@ -34,6 +35,7 @@ export type CaasL1CategoryGroupName =
   | "transfers"
   | "transport"
   | "repayments"
+  | "discretionary"
   | "mixed"
 
 export type CaasL1CategoryType =
@@ -108,6 +110,8 @@ export type CaasL2CategoryId =
   | "118"
   | "119"
   | "120"
+  | "121"
+  | "122"
   | "255"
   | "mixed"
 
@@ -177,6 +181,8 @@ export type CaasL2CategoryName =
   | "sales"
   | "rewards"
   | "uncategorized"
+  | "holidays"
+  | "child-support"
 
 export interface CaasCategory {
   l2CategoryId: CaasL2CategoryId
