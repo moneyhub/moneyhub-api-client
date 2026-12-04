@@ -1,9 +1,16 @@
 Unreleased
 ==========
 
+**Features**
+
+* CaaS transactions: add the Categorisation 3.0 fields `l3Category`, `l4Category`, `merchantPlusId` and `taxonomyVersion` to `CaasTransactionInsights`. They are only returned when Categorisation 3.0 is enabled.
+* CaaS categories: add L2 categories `121` (`holidays`) and `122` (`child-support`) and L1 group `17` (`discretionary`). TypeScript code that handles every value of the CaaS category types explicitly, such as an exhaustive `switch` or a `Record` keyed by them, may need updating for the new values.
+* CaaS transactions: deprecate `CaasCounterparty.l4LoanType` in favour of `CaasTransactionInsights.l4Category`. It is not returned on transactions categorised with Categorisation 3.0.
+
 **Bug Fixes**
 
 * `caasPatchTransaction`: add `past-and-future` to `CaasRecategorisationType`.
+* CaaS transactions: add `cleanedDescription` to `CaasTransactionInsights`, which the API already returns.
 
 6.101.0 / 2026-09-11
 ==========
