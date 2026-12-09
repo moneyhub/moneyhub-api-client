@@ -160,7 +160,7 @@ export interface CaasCounterparty {
 
   /**
    * @deprecated Use `CaasTransactionInsights.l4Category`. Not returned on transactions categorised
-   * with Categorisation 3.0, which have `CaasTransactionInsights.taxonomyVersion` set.
+   * with Categorisation 3.0.
    */
   l4LoanType?: CaasL4LoanType | null
 }
