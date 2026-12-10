@@ -24,7 +24,8 @@ const DEFAULT_DATA_SCOPES_USE_CASE_2 = [
   "projects:read",
   "projects:write",
   "projects:delete",
-  "tax:read"
+  "tax:read",
+  "insights:read"
 ].join(" ")
 
 const BANK_IDS = {

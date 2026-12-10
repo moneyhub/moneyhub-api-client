@@ -38,6 +38,7 @@ import resellerCheck from "./reseller-check"
 import categoriseTransactions from "./categorise-transactions"
 import consentHistory from "./consent-history"
 import standardFinancialStatements from "./standard-financial-statements"
+import insights from "./insights"
 
 export default ({config, request}: RequestsParams) => {
   return {
@@ -79,5 +80,6 @@ export default ({config, request}: RequestsParams) => {
     ...categoriseTransactions({config, request}),
     ...consentHistory({config, request}),
     ...standardFinancialStatements({config, request}),
+    ...insights({config, request}),
   }
 }

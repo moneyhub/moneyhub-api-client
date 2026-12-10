@@ -119,6 +119,7 @@ import type * as CategorisedTransactions from "./schema/categorised-transactions
 import type * as Counterparties from "./schema/counterparty"
 import type * as Connections from "./schema/connection"
 import type * as Holdings from "./schema/holding"
+import type * as Insights from "./schema/insights"
 import type * as NotificationThresholds from "./schema/notification-threshold"
 import type * as Osip from "./schema/osip"
 import type * as Payees from "./schema/payee"
@@ -147,6 +148,7 @@ export {
   Counterparties,
   Connections,
   Holdings,
+  Insights,
   NotificationThresholds,
   Osip,
   Payees,
