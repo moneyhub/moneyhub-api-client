@@ -6,10 +6,10 @@ const config = require("../config")
 const optionDefinitions = [
   {name: "userId", alias: "u", type: String, description: "required"},
   {
-    name: "insights",
-    alias: "i",
+    name: "packages",
+    alias: "p",
     type: String,
-    description: "optional comma-separated insight names",
+    description: "optional comma-separated package names",
   },
 ]
 
@@ -29,7 +29,7 @@ const start = async () => {
 
     const result = await moneyhub.getInsights({
       userId: options.userId,
-      params: options.insights ? {insights: options.insights} : {},
+      params: options.packages ? {packages: options.packages} : {},
     })
     console.log(JSON.stringify(result, null, 2))
   } catch (e) {
