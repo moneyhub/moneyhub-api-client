@@ -31,6 +31,7 @@ This document maps API definitions (Swagger and router definitions) to the money
 | Spending analysis, spending/savings goals | getSpendingAnalysis, getSpendingGoals, getSpendingGoal, createSpendingGoal, updateSpendingGoal, deleteSpendingGoal, getSavingsGoals, getSavingsGoal, createSavingsGoal, updateSavingsGoal, deleteSavingsGoal | spending-analysis, spending-goals, savings-goals | |
 | GET /standard-financial-statements, GET /standard-financial-statements/{reportId} | getStandardFinancialStatements, getStandardFinancialStatement | standard-financial-statements | |
 | Sync, projects, tax | syncUserConnection, getProjects, getProject, addProject, updateProject, deleteProject, getTaxReturn | sync, projects, tax | |
+| GET /insights | getInsights | insights | |
 | Notification thresholds | getNotificationThresholds, addNotificationThreshold, updateNotificationThreshold, deleteNotificationThreshold | notification-thresholds | |
 
 ## 3. Identity – client mapping

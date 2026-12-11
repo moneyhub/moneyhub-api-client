@@ -70,6 +70,7 @@ describe("API client", function() {
         "deleteProject",
         "syncUserConnection",
         "getTaxReturn",
+        "getInsights",
         "getTransactions",
         "getTransaction",
         "getUnenrichedTransactions",
