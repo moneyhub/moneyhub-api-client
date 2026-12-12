@@ -210,7 +210,7 @@ describe("API client", function() {
 
       it("lists test connections", async function() {
         const connections = await moneyhub.listTestConnections()
-        expect(connections.length).to.be.lessThan(15)
+        expect(connections.length).to.be.greaterThan(0)
       })
 
       it("gets OpenID config", async function() {
