@@ -7,14 +7,14 @@ const optionDefinitions = [
   {name: "balance", alias: "b", type: Number, defaultValue: 1248.85, description: "account balance in pounds, default 1248.85"},
   {name: "repayment", alias: "r", type: Number, defaultValue: 1500, description: "monthly loan repayment in pounds, default 1500"},
   {name: "dueInDays", alias: "d", type: Number, defaultValue: 4, description: "days until the next repayment, default 4"},
+  {name: "help", alias: "h", type: Boolean, description: "show the setup and test steps"},
 ]
 
 const command = "npm run ts-node -- examples/regular-transactions/low-balance-before-repayment.js"
 // Raw, so commands do not wrap and stay easy to copy. No braces: the text is a chalk template.
 const section = (header, lines) => ({header, raw: true, content: lines.map((line) => `  ${line}`).join("\n")})
 
-// Printed on every run, so the script explains itself.
-console.log(commandLineUsage([
+const guide = () => commandLineUsage([
   section("Low balance before repayment webhook test", [
     "Creates a user who should get the lowBalanceBeforeRepayment webhook. One run does all the setup:",
     "1. Creates a user with a manual current account that holds --balance.",
@@ -37,8 +37,8 @@ console.log(commandLineUsage([
     `${command} --balance 2000`,
   ]),
   {header: "Options", optionList: optionDefinitions},
-]))
-const {balance, repayment, dueInDays} = commandLineArgs(optionDefinitions)
+])
+const {balance, repayment, dueInDays, help} = commandLineArgs(optionDefinitions)
 
 const pence = (pounds) => Math.round(pounds * 100)
 const isoDate = (date) => date.toISOString().slice(0, 10)
@@ -110,7 +110,11 @@ const start = async () => {
   console.log(`Check: Admin Portal > API users > ${userId} > Webhooks.`)
 }
 
-start().catch((e) => {
-  console.error(e.response ? e.response.body : e)
-  process.exitCode = 1
-})
+if (help) {
+  console.log(guide())
+} else {
+  start().catch((e) => {
+    console.error(e.response ? e.response.body : e)
+    process.exitCode = 1
+  })
+}
