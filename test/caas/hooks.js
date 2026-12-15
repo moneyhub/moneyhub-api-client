@@ -1,4 +1,5 @@
 const config = require("config")
+const {randomUUID} = require("crypto")
 const {Moneyhub} = require("../../src/index")
 const {setupTestData} = require("./setup-test-data")
 const {teardownTestData} = require("./teardown-test-data")
@@ -53,6 +54,12 @@ exports.mochaHooks = async () => {
 
   if (warnings.length) {
     process.once("exit", () => warnings.forEach(printWarning))
+  }
+
+  // Teardown deletes the seeded account, and the engine won't save a deleted account again for up to a day,
+  // so each run seeds a new account. The user stays, as geolocation needs its location history for geotags.
+  if (userId && accountId) {
+    config.caas.accountId = randomUUID()
   }
 
   const moneyhub = await setupMoneyhubClient(config)
