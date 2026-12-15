@@ -1,12 +1,14 @@
 /* eslint-disable max-nested-callbacks */
+import {randomUUID} from "crypto"
 import {expect} from "chai"
 
 import {Moneyhub, MoneyhubInstance} from "../.."
 import type {CaasTransactionInput} from "../../requests/caas/types/transactions"
 
-const UNIQUE_USER_ID = "de1e7e00-0003-4000-8000-000000000001"
-const UNIQUE_ACCOUNT_ID = "de1e7e00-0003-4000-8000-000000000002"
-const UNIQUE_TRANSACTION_ID = "de1e7e00-0003-4000-8000-000000000003"
+// New IDs each run: the engine won't save a deleted account again for up to a day
+const UNIQUE_USER_ID = randomUUID()
+const UNIQUE_ACCOUNT_ID = randomUUID()
+const UNIQUE_TRANSACTION_ID = randomUUID()
 
 describe("DELETE /users/{userId}", function() {
   let moneyhub: MoneyhubInstance
