@@ -46,13 +46,13 @@ export interface CaasRegularTransaction {
   predictedDateEarliest?: string | null
   predictedDateLatest?: string | null
   predictedTxLateOrNotDetected?: boolean | null
-  predictedAmount: number | null
+  predictedAmount: number
   predictedAmountLower?: number | null
   predictedAmountUpper?: number | null
   currency?: string | null
   counterpartyId?: string | null
   l3CounterpartyCategory?: string | null
-  predictedCategoryId: string | null
+  predictedCategoryId: string
   transactions: CaasRegularTransactionLine[]
 }
 

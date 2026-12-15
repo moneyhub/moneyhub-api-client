@@ -11,6 +11,10 @@ Unreleased
 
 * `caasPatchTransaction`: add `past-and-future` to `CaasRecategorisationType`.
 * CaaS transactions: add `cleanedDescription` to `CaasTransactionInsights`, which the API already returns.
+* CaaS transactions: add `balance` to `CaasTransactionInput` and `CaasTransaction`, which the API already accepts and returns.
+* CaaS transactions: remove `splits` from `CaasTransactionInput`, because the enrich endpoint rejects it. Use `caasPutTransactionSplits` to split a transaction.
+* CaaS regular transactions: `predictedAmount` and `predictedCategoryId` are never `null`.
+* CaaS enhanced transactions: match `CaasEnhancedTransaction` to what the API returns. `userId` can be `null`. Opening hours gain `nextCloseTime`, `specialDays` and dates on periods. The review summary gains `disclosureText` and `reviewsUri`. The neighbourhood and EV charging amenity summaries take the API's shape. `routingSummaries` is removed. TypeScript code that sets `splits` on enrich input or reads the removed enhanced fields will need updating.
 
 6.101.0 / 2026-09-11
 ==========
