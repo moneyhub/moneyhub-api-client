@@ -42,12 +42,12 @@ export interface CaasTransactionInput {
   status: CaasTransactionStatus
   description: string
   amount: number
+  balance?: number | null
   currency?: string
   txCode?: string | null
   merchantCategoryCode?: string | null
   cardPresent?: boolean | null
   meta?: Record<string, any> | null
-  splits?: CaasTransactionSplit[]
 }
 
 export type CaasRecategorisationType = "single" | "future" | "past-and-future"
@@ -109,6 +109,7 @@ export interface CaasTransaction {
   status: CaasTransactionStatus
   description: string
   amount: number
+  balance?: number | null
   currency: string
   merchantCategoryCode: string | null
   cardPresent: boolean | null

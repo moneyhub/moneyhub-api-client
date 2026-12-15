@@ -105,15 +105,28 @@ interface CaasPriceRange {
   endPrice?: CaasMoney
 }
 
+interface CaasCalendarDate {
+  year?: number
+  month?: number
+  day?: number
+}
+
 interface CaasOpeningHoursPoint {
   day?: number
   hour?: number
   minute?: number
+  date?: CaasCalendarDate
+  truncated?: boolean
 }
 
 interface CaasOpeningHoursPeriod {
   open?: CaasOpeningHoursPoint
   close?: CaasOpeningHoursPoint
+}
+
+interface CaasSpecialDay {
+  date?: CaasCalendarDate
+  exceptionalHours?: boolean
 }
 
 interface CaasOpeningHours {
@@ -122,6 +135,8 @@ interface CaasOpeningHours {
   weekdayDescriptions?: string[]
   periods?: CaasOpeningHoursPeriod[]
   nextOpenTime?: string
+  nextCloseTime?: string
+  specialDays?: CaasSpecialDay[]
 }
 
 interface CaasGenerativeSummary {
@@ -139,11 +154,20 @@ interface CaasReviewSummaryText {
 interface CaasReviewSummary {
   text?: CaasReviewSummaryText
   flagContentUri?: string
+  disclosureText?: CaasLocalizedText
+  reviewsUri?: string
+}
+
+interface CaasContentBlock {
+  content?: CaasLocalizedText
+  referencedPlaces?: string[]
 }
 
 interface CaasNeighborhoodSummary {
-  description?: CaasLocalizedText
-  descriptionFlagContentUri?: string
+  overview?: CaasContentBlock
+  description?: CaasContentBlock
+  flagContentUri?: string
+  disclosureText?: CaasLocalizedText
 }
 
 interface CaasEvConnectorAggregation {
@@ -161,8 +185,12 @@ interface CaasEvChargeOptions {
 }
 
 interface CaasEvChargeAmenitySummary {
-  connectorCount?: number
-  availableCount?: number
+  overview?: CaasContentBlock
+  coffee?: CaasContentBlock
+  restaurant?: CaasContentBlock
+  store?: CaasContentBlock
+  flagContentUri?: string
+  disclosureText?: CaasLocalizedText
 }
 
 interface CaasFuelPrice {
@@ -190,11 +218,6 @@ interface CaasPaymentOptions {
   acceptsDebitCards?: boolean
   acceptsCashOnly?: boolean
   acceptsNfc?: boolean
-}
-
-interface CaasRoutingSummary {
-  distanceMeters?: number
-  duration?: string
 }
 
 interface CaasEnhancedLocationData {
@@ -243,7 +266,6 @@ interface CaasEnhancedLocationData {
   fuelOptions?: CaasFuelOptions
   parkingOptions?: CaasParkingOptions
   paymentOptions?: CaasPaymentOptions
-  routingSummaries?: CaasRoutingSummary[]
   allowsDogs?: boolean
   curbsidePickup?: boolean
   delivery?: boolean
@@ -272,7 +294,7 @@ interface CaasEnhancedLocationData {
 
 export interface CaasEnhancedTransaction {
   transactionId: string
-  userId: string
+  userId: string | null
   accountId: string
   enhancedLocationData?: CaasEnhancedLocationData
 }
