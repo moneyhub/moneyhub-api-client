@@ -44,7 +44,8 @@ const guide = () => commandLineUsage([
   section("Optional negative tests: none may send a webhook", [
     "- Same lender again: add a 2nd transaction from that lender, then do step 3.",
     "- Lender on the report: do step 1, add a 2nd transaction from that lender, then do step 3.",
-    "- Not a lender: in step 2, use a debt collection agency or a description that matches no company.",
+    "- Not a lender: in step 2, use a description that matches no company, or a debt collection",
+    "  agency. A debt collector can send debtCollectionPayment instead, if the client has it.",
   ]),
   {header: "Options", optionList: optionDefinitions},
 ])
