@@ -1,3 +1,9 @@
 export interface Insights {
-  message: string
+  packages: string[]
+}
+
+export interface InsightsSearchParams {
+
+  /** Comma-separated Insights API package IDs */
+  packages: string
 }
