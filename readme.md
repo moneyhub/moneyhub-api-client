@@ -1126,11 +1126,14 @@ const result = await moneyhub.updateAccount({
 
 Get all transactions for a user that have been enhanced with our data-enrichment engine. This function uses the scope `transactions:read:all`..
 
+Set `includeGeotags: true` to also request the `geotags:read` scope, which adds `cardPresent` and `geotags` to each transaction. Your API client must have this scope enabled.
+
 ```javascript
 const queryParams = { limit: 10, offset: 5 };
 const transactions = await moneyhub.getTransactions({
   userId: "userId",
   params: queryParams,
+  includeGeotags: true,
 }, options);
 ```
 
@@ -1138,10 +1141,13 @@ const transactions = await moneyhub.getTransactions({
 
 Get a transaction by ID for a user that has been enhanced with our data-enrichment engine. This function uses the scope `transactions:read:all`..
 
+Set `includeGeotags: true` to also request the `geotags:read` scope, which adds `cardPresent` and `geotags` to the transaction. Your API client must have this scope enabled.
+
 ```javascript
 const transactions = await moneyhub.getTransaction({
   userId: "userId",
   transactionId: "transactionId",
+  includeGeotags: true,
 }, options);
 ```
 

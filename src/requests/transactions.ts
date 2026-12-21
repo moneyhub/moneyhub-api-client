@@ -1,15 +1,18 @@
 import {RequestsParams} from "../request"
 import {TransactionsRequests} from "./types/transactions"
 
+const readScope = (includeGeotags?: boolean) =>
+  includeGeotags ? "transactions:read:all geotags:read" : "transactions:read:all"
+
 export default ({config, request}: RequestsParams): TransactionsRequests => {
   const {resourceServerUrl} = config
 
   return {
-    getTransactions: ({userId, params}, options) =>
+    getTransactions: ({userId, params, includeGeotags}, options) =>
       request(`${resourceServerUrl}/transactions`, {
         searchParams: params,
         cc: {
-          scope: "transactions:read:all",
+          scope: readScope(includeGeotags),
           sub: userId,
         },
         options,
@@ -31,10 +34,10 @@ export default ({config, request}: RequestsParams): TransactionsRequests => {
         },
         options,
       }),
-    getTransaction: ({userId, transactionId}, options) =>
+    getTransaction: ({userId, transactionId, includeGeotags}, options) =>
       request(`${resourceServerUrl}/transactions/${transactionId}`, {
         cc: {
-          scope: "transactions:read:all",
+          scope: readScope(includeGeotags),
           sub: userId,
         },
         options,

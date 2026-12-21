@@ -3,6 +3,7 @@ Unreleased
 
 **Features**
 
+* `getTransactions` and `getTransaction`: add the `includeGeotags` option, which also requests the `geotags:read` scope. Transactions then include `cardPresent` and `geotags`, which are added to the `Transaction` type. Your API client must have the `geotags:read` scope enabled.
 * CaaS transactions: add the Categorisation 3.0 fields `l3Category`, `l4Category`, `merchantPlusId` and `taxonomyVersion` to `CaasTransactionInsights`. They are only returned when Categorisation 3.0 is enabled.
 * CaaS categories: add L2 categories `121` (`holidays`) and `122` (`child-support`) and L1 group `17` (`discretionary`). TypeScript code that handles every value of the CaaS category types explicitly, such as an exhaustive `switch` or a `Record` keyed by them, may need updating for the new values.
 * CaaS transactions: deprecate `CaasCounterparty.l4LoanType` in favour of `CaasTransactionInsights.l4Category`. It is not returned on transactions categorised with Categorisation 3.0.
