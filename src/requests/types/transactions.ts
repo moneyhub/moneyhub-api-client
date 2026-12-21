@@ -5,9 +5,11 @@ export interface TransactionsRequests {
   getTransactions: ({
     userId,
     params,
+    includeGeotags,
   }: {
     userId?: string
     params?: TransactionSearchParams
+    includeGeotags?: boolean
   }, options?: ExtraOptions) => Promise<ApiResponse<Transaction[]>>
   getUnenrichedTransactions: ({
     userId,
@@ -20,9 +22,11 @@ export interface TransactionsRequests {
   getTransaction: ({
     userId,
     transactionId,
+    includeGeotags,
   }: {
     userId?: string
     transactionId: string
+    includeGeotags?: boolean
   }, options?: ExtraOptions) => Promise<ApiResponse<Transaction>>
   getUnenrichedTransaction: ({
     userId,

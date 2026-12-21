@@ -1,4 +1,5 @@
 import type {Amount, Balance} from "./balance"
+import type {CaasGeotag} from "../requests/caas/types/transactions"
 
 export interface RecurringTransactionEstimate {
   counterpartyId?: string
@@ -136,6 +137,8 @@ export interface Transaction {
   debtorAgent?: CreditorDebtorAgent
   transactionReference?: string
   transactionInformation?: string
+  cardPresent?: boolean
+  geotags?: CaasGeotag[]
 }
 
 export type TransactionUnenriched = Pick<
